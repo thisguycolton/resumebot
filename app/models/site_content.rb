@@ -74,8 +74,8 @@ class SiteContent
   end
 
   # Turns a YouTube/Loom share URL or an mp4 path into something the page can
-  # play. Anything we do not recognise is ignored, so the placeholder shows
-  # instead of an arbitrary iframe.
+  # play. Anything we do not recognise is ignored, so the section stays
+  # hidden instead of showing an arbitrary iframe.
   def video_media(url)
     return if url.blank?
 

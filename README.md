@@ -3,8 +3,8 @@
 One-page portfolio for Colton Hagan, full stack developer. Rails 8 + Inertia Rails + React + Vite +
 Tailwind CSS 4, on PostgreSQL, deployed as a Docker image on CapRover.
 
-The page is fast and plain on purpose: one route, no analytics, no cookies, no contact form,
-system fonts, and a ~108 KB gzipped JavaScript bundle (React + Inertia).
+The page is fast and plain on purpose: one route, no analytics, no cookies (a visitor's light or dark choice stays in their own browser), no contact form,
+one self-hosted font (Inter), and a ~108 KB gzipped JavaScript bundle (React + Inertia).
 
 ## Setup
 
@@ -36,9 +36,10 @@ React components, so a text change is a YAML change plus a redeploy.
 | --- | --- |
 | Name, role, location, email, GitHub | `person:` |
 | Show the LinkedIn link in the footer | set `person.linkedin_url` (blank = hidden) |
-| Add the demo video | set `video.url` (blank = placeholder) |
+| Add the demo video | set `video.url` (blank = section hidden) |
 | Add the metr. "Code" button | set `code_url` on the metr. project (blank = hidden) |
-| Projects, features, tech tags | `projects:` |
+| Projects, features, tech tags, App Store link | `projects:` |
+| The big line at the top | `person.headline`, `person.headline_accent` |
 | About text | `about.body` |
 | Button and heading labels | `ui:` |
 | Title, description, link preview | `meta:` |
@@ -52,15 +53,16 @@ Set `video.url` to one of:
 - a Loom share link (`https://www.loom.com/share/...`)
 - an mp4 in `public/`, for example `/demo.mp4`. Add `video.poster: /demo.webp` for a poster frame.
 
-Any other URL is ignored and the placeholder shows, so a typo can't embed something unexpected.
+Any other URL is ignored and the section stays hidden, so a typo can't embed something unexpected.
 
 ### Files you supply
 
 | File | Notes |
 | --- | --- |
-| `public/images/metr.webp` | Screenshot, 1600×1000 (16:10), WebP. A placeholder ships now. |
+| `public/images/metr.webp` | Screenshot, 1600×1000 (16:10), WebP. |
 | `public/images/recoverybot.webp` | Same. |
-| `public/resume.pdf` | Your résumé. A placeholder ships now. |
+| `public/images/mothman.webp`, `jackalope.webp`, `flatwoods.webp` | cryptid.works app icons, 432×432. |
+| `public/resume.pdf` | Your résumé. |
 | `public/images/og.png` | The link-preview card (1200×630). PNG on purpose: LinkedIn, Slack and email clients don't reliably render WebP previews. Replace it if you want different art. |
 
 Replacing a file keeps its name, so nothing else changes. Public files are cached for an hour.

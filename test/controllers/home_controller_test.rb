@@ -26,20 +26,31 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     projects = inertia.props[:projects]
     assert_equal @content["projects"].map { |p| p["slug"] }, projects.map { |p| p[:slug] }
-    assert_equal %w[metr. RecoveryBot], projects.map { |p| p[:name] }
-    assert projects.all? { |p| p[:features].any? && p[:stack].any? && p[:live_url].present? }
+    assert_equal %w[metr. RecoveryBot Towr cryptid.works], projects.map { |p| p[:name] }
+    assert projects.all? { |p| p[:features].any? && p[:stack].any? }
+    assert projects.all? { |p| p[:screenshot] || p[:chart] || p[:apps] }, "every card needs a picture"
+  end
+
+  test "the Towr chart has a level for every hour of every day" do
+    get root_path
+
+    days = inertia.props[:projects].find { |p| p[:slug] == "towr" }.dig(:chart, :days)
+    assert_equal 7, days.size
+    days.each { |day| assert_match(/\A[0-3]{24}\z/, day[:levels], day[:label]) }
   end
 
   test "passes set links through and leaves unset ones nil" do
     get root_path
 
-    metr, recoverybot = inertia.props[:projects]
+    metr, recoverybot, _towr, cryptid = inertia.props[:projects]
     assert_nil metr[:code_url]
     assert_equal "https://github.com/thisguycolton/HMBLBOT-RecoveryBot", recoverybot[:code_url]
+    assert_equal "https://apps.apple.com/us/app/recoverybot/id6834226514", recoverybot[:app_store_url]
+    assert_nil cryptid[:live_url]
     assert_equal "https://www.linkedin.com/in/coltonhagan/", inertia.props.dig(:person, :linkedin_url)
   end
 
-  test "shows the video placeholder until a url is set" do
+  test "has no video until a url is set" do
     get root_path
 
     assert_nil inertia.props.dig(:video, :media)
@@ -72,7 +83,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
   test "every file the content refers to exists in public/" do
     paths = [ @content["meta"]["og_image"], @content["person"]["resume_path"] ] +
-            @content["projects"].map { |p| p["screenshot"] }
+            @content["projects"].filter_map { |p| p["screenshot"] } +
+            @content["projects"].flat_map { |p| Array(p["apps"]).map { |app| app["icon"] } }
 
     paths.each { |path| assert Rails.public_path.join(path.delete_prefix("/")).file?, "missing public#{path}" }
   end
