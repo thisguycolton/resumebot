@@ -133,13 +133,14 @@ projects:
   - slug: cryptid-works
     name: cryptid.works
     color: orange
-    badge: In development
+    badge: Apps in development
     description: >-
       A family of creative apps for iPad and Mac, with a Rails and React site for docs,
       tutorials and shared color palettes.
-    live_url:               # add when the site is public
+    live_url: https://cryptid.hmblbot.com
     features:
       - New SwiftUI interfaces, with MOTHMAN and JACKALOPE built over open-source Rust engines
+      - SNALLYGASTER, a color palette studio that runs in the browser
       - One palette format shared by the site and all three apps
     stack: [SwiftUI, Rust, Rails 8, Inertia, React, TypeScript]
     apps:

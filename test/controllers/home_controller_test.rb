@@ -46,7 +46,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_nil metr[:code_url]
     assert_equal "https://github.com/thisguycolton/HMBLBOT-RecoveryBot", recoverybot[:code_url]
     assert_equal "https://apps.apple.com/us/app/recoverybot/id6834226514", recoverybot[:app_store_url]
-    assert_nil cryptid[:live_url]
+    assert_equal "https://cryptid.hmblbot.com", cryptid[:live_url]
     assert_equal "https://www.linkedin.com/in/coltonhagan/", inertia.props.dig(:person, :linkedin_url)
   end
 
