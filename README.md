@@ -8,7 +8,7 @@ one self-hosted font (Inter), and a ~108 KB gzipped JavaScript bundle (React + I
 
 ## Setup
 
-You need Ruby 3.3.6, Node 22 and PostgreSQL.
+You need Ruby 3.3.14, Node 22 and PostgreSQL.
 
 ```sh
 bundle install
