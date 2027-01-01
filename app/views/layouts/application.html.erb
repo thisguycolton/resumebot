@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#1f1f21" media="(prefers-color-scheme: dark)">
 
     <% if @meta %>
       <title><%= @meta[:title] %></title>
@@ -32,6 +32,11 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="icon" href="/icon.png" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Apply a saved theme before the first paint. No choice saved: follow the system. %>
+    <script>
+      try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch {}
+    </script>
 
     <%= vite_stylesheet_tag "application" %>
     <%= vite_react_refresh_tag %>

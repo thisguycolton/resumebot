@@ -1,6 +1,6 @@
 const VARIANTS = {
   primary: 'bg-accent text-on-accent border-accent hover:opacity-90',
-  secondary: 'bg-transparent text-ink border-line hover:border-accent hover:text-accent',
+  secondary: 'bg-page text-ink border-line hover:border-accent hover:text-accent',
 }
 
 // A link that looks like a button. External links open in a new tab.

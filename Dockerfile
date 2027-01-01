@@ -6,7 +6,7 @@
 # capped, so the build stays well under 1 GB. If your CapRover server still runs
 # out of memory, build the image elsewhere and deploy it as an image (see README).
 
-ARG RUBY_VERSION=3.3.6
+ARG RUBY_VERSION=3.3.14
 ARG NODE_VERSION=22
 
 # ---- Front end: Vite + Tailwind only, no Ruby ------------------------------
